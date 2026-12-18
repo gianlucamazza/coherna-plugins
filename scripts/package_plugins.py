@@ -37,11 +37,20 @@ def source(name):
     return path.read_bytes()
 
 
-def build():
-    icon = source('.claude-plugin/icon.png')
+def validate_icon(icon):
     if (icon[:8] != b'\x89PNG\r\n\x1a\n' or len(icon) >= 2_000_000
             or struct.unpack('>II', icon[16:24]) != (512, 512)):
         raise ValueError('Use the approved 512 by 512 PNG icon under 2 MB.')
+
+
+def build():
+    icon = source('.claude-plugin/icon.png')
+    dark_path = ROOT / 'scripts/icon-dark.png'
+    if dark_path.resolve() != dark_path or not dark_path.is_file():
+        raise ValueError('Invalid dark icon path')
+    dark = dark_path.read_bytes()
+    validate_icon(icon)
+    validate_icon(dark)
     manifest = json.loads(source('.claude-plugin/plugin.json'))
     server = json.loads(source('.mcp.json'))
     if server != {'coherna': {'type': 'http', 'url': ORIGIN + '/mcp'}}:
@@ -79,6 +88,7 @@ def build():
         'privacyPolicyURL': ORIGIN + '/en/legal/privacy',
         'termsOfServiceURL': ORIGIN + '/en/legal/terms', 'supportURL': ORIGIN + '/en/help/mcp',
         'logo': './assets/icon.png', 'composerIcon': './assets/icon.png',
+        'logoDark': './assets/icon-dark.png', 'composerIconDark': './assets/icon-dark.png',
     })
     auth = {
         'type': 'oauth', 'authorizationUrl': ORIGIN + '/oauth/authorize',
@@ -86,7 +96,8 @@ def build():
     }
     remote = {'url': server['coherna']['url'], 'extensions': {'com.openai': {'auth': auth}}}
     codex = {
-        **shared, 'assets/icon.png': icon,
+        **shared, 'LICENSE': (ROOT / 'LICENSE').read_bytes(),
+        'assets/icon.png': icon, 'assets/icon-dark.png': dark,
         '.codex-plugin/plugin.json': encode({
             **manifest, 'skills': './skills/', 'mcpServers': './.mcp.json',
             'version': openai_version, 'interface': interface,

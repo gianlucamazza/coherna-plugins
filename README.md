@@ -1,6 +1,15 @@
-# Coherna plugins
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="scripts/icon-dark.png">
+  <img src="plugins/coherna/.claude-plugin/icon.png" width="72" height="72" alt="">
+</picture>
 
-This repository distributes the [Coherna plugin](plugins/coherna/README.md) and its four workspace skills. It is a preview release. Directory approval and hosted sign-in are separate from installing these files.
+# Coherna
+
+Plan your day, trace a decision, catch up on discussions and prepare a handover with [four workspace skills](plugins/coherna/README.md). Each skill reads the records you can access. With **Read and propose**, you can also use Coherna tools to submit changes for human approval.
+
+[Plugin previews](https://github.com/gianlucamazza/coherna-plugins/releases) · [Connect your workspace](https://coherna.gianlucamazza.it/en/help/mcp)
+
+These previews are available for custom installation. A preview does not imply directory approval.
 
 ## Claude Code
 
@@ -21,4 +30,4 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
 
-The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. The included icon is copyright Gianluca Mazza, all rights reserved.
+The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. Both icon variants and the Atlas video are copyright Gianluca Mazza, all rights reserved.

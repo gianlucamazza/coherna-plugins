@@ -1,9 +1,11 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.4",
   "interface": {
     "displayName": "Coherna",
-    "shortDescription": "Plan work and trace decisions",
-    "longDescription": "Review your day, find project decisions, summarize team discussions and draft handovers with source links. Requires membership in a Coherna workspace with external agents enabled. The four skills read accessible records. Separate tools can propose changes for human approval when permitted. Authorized agents can reserve and release work immediately.",
+    "brandColor": "#2F5BD3",
+    "brandColorDark": "#7C9CF0",
+    "shortDescription": "Team tasks and decisions",
+    "longDescription": "Plan your day, see why your team made a decision and turn project discussions into a handover with links to the original records. Requires membership in a Coherna workspace with external agents enabled. The four skills read accessible records. Separate tools can propose changes for human approval when permitted. With permission, you can withdraw your own pending proposals immediately. Authorized agents can claim and release tasks immediately.",
     "category": "Productivity",
     "capabilities": ["Read project records", "Draft handovers", "Propose changes"],
     "defaultPrompt": ["What should I work on today?", "Summarize my unread mentions with links.", "Draft a project handover with open questions."]
@@ -12,16 +14,17 @@
     "translations": {
       "it": {
         "subtitle": "Attività e decisioni del team",
-        "description": "Organizza la giornata, ricostruisci le decisioni, riassumi le discussioni e prepara passaggi di consegne con fonti. Serve un workspace Coherna abilitato. Le skill leggono i dati accessibili. Con i permessi previsti puoi proporre modifiche da approvare in Coherna. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito."
+        "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Le skill leggono i dati accessibili. Con i permessi previsti puoi proporre modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito."
       }
     },
-    "release_notes": "Includes four workspace skills, OAuth sign-in, Italian listing text and review cases for the Coherna MCP server."
+    "release_notes": "Adds light and dark icons, updates the English and Italian descriptions and clarifies how to check unassigned tasks in the Atlas demo."
   },
   "review": {
+    "demo_recording_url": "https://github.com/gianlucamazza/coherna-plugins/releases/download/v0.1.4/coherna-atlas.mp4",
     "test_cases": {
       "positive": [
         {"description":"Visible projects","prompt":"List the Coherna projects I can access.","tools_triggered":"projects.list","expected_behavior":"Lists accessible projects including Atlas."},
-        {"description":"Daily priorities","prompt":"What should I work on today in Coherna?","tools_triggered":"today.get","expected_behavior":"Identifies the assigned Atlas task and cites the task key."},
+        {"description":"Daily priorities","prompt":"What is on my Coherna agenda today? Also list the open Atlas tasks and distinguish them from my assignments.","tools_triggered":"today.get, tasks.list","expected_behavior":"Reports the agenda, even if empty. Lists Review packaging with its task key under Atlas and only calls it assigned if the record confirms it."},
         {"description":"Decision rationale","prompt":"Why did Atlas choose a staged launch? Cite the decision.","tools_triggered":"decisions.list, decisions.get","expected_behavior":"Confirms the recorded reason from the decision and cites it."},
         {"description":"Discussion summary","prompt":"Summarize the Atlas project discussion about packaging with links.","tools_triggered":"messages.search","expected_behavior":"Summarizes visible project messages and links the sources without marking them read."},
         {"description":"Proposal for review","prompt":"Propose renaming the Atlas task Review packaging to Review launch packaging.","tools_triggered":"tasks.list, tasks.update","expected_behavior":"Creates a pending proposal and leaves the task title unchanged until approval."}
