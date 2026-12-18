@@ -1,4 +1,5 @@
 {
+  "version": "0.1.2",
   "interface": {
     "displayName": "Coherna",
     "shortDescription": "Plan work and trace decisions",
@@ -14,7 +15,7 @@
         "description": "Organizza la giornata, ricostruisci le decisioni, riassumi le discussioni e prepara passaggi di consegne con fonti. Serve un workspace Coherna abilitato. Le skill leggono i dati accessibili. Con i permessi previsti puoi proporre modifiche da approvare in Coherna. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito."
       }
     },
-    "release_notes": "First preview with four workspace skills and an OAuth connection to Coherna."
+    "release_notes": "Includes four workspace skills, OAuth sign-in, Italian listing text and review cases for the Coherna MCP server."
   },
   "review": {
     "test_cases": {

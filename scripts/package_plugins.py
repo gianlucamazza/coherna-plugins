@@ -65,6 +65,9 @@ def build():
         '.claude-plugin/icon.png': icon, '.mcp.json': encode(server),
     }
     listing = json.loads((ROOT / 'scripts/openai.json').read_text())
+    openai_version = listing['version']
+    if not re.fullmatch(r'\d+\.\d+\.\d+', openai_version):
+        raise ValueError('Use a numeric OpenAI release version')
     interface = listing['interface']
     if len(interface['shortDescription']) > 30 or len(interface['longDescription']) > 4000:
         raise ValueError('Listing exceeds the submission limit')
@@ -85,13 +88,17 @@ def build():
     codex = {
         **shared, 'assets/icon.png': icon,
         '.codex-plugin/plugin.json': encode({
-            **manifest, 'skills': './skills/', 'mcpServers': './.mcp.json', **listing,
+            **manifest, 'skills': './skills/', 'mcpServers': './.mcp.json',
+            'version': openai_version, 'interface': interface,
+            'extensions': {'com.openai': {
+                'review': listing['review'], 'publication': listing['publication'],
+            }},
         }),
         '.mcp.json': encode({'mcpServers': {'coherna': remote}}),
     }
     OUT.mkdir(exist_ok=True)
-    sums = ''.join(archive(f'coherna-{target}-{version}.zip', files)
-                   for target, files in [('claude', claude), ('openai', codex)])
+    sums = ''.join(archive(f'coherna-{target}-{release}.zip', files)
+                   for target, files, release in [('claude', claude, version), ('openai', codex, openai_version)])
     (OUT / 'SHA256SUMS').write_text(sums)
     print(sums, end='')
 
