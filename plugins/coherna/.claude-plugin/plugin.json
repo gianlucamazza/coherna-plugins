@@ -1,0 +1,19 @@
+{
+  "name": "coherna",
+  "version": "0.1.0",
+  "description": "Plan your day, trace decisions, review discussions and draft handovers using your Coherna workspace. Propose changes for human approval when authorized.",
+  "author": {
+    "name": "Gianluca Mazza",
+    "url": "https://coherna.gianlucamazza.it"
+  },
+  "homepage": "https://coherna.gianlucamazza.it",
+  "repository": "https://github.com/gianlucamazza/coherna-plugins",
+  "license": "MIT",
+  "keywords": [
+    "coherna",
+    "tasks",
+    "decisions",
+    "handovers"
+  ],
+  "privacyPolicyUrl": "https://coherna.gianlucamazza.it/en/legal/privacy"
+}

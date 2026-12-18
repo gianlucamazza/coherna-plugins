@@ -1,0 +1,16 @@
+{
+  "name": "coherna-plugins",
+  "owner": {
+    "name": "Gianluca Mazza"
+  },
+  "plugins": [
+    {
+      "name": "coherna",
+      "source": "./plugins/coherna",
+      "description": "Review your day, decisions, discussions and handovers in Coherna."
+    }
+  ],
+  "metadata": {
+    "description": "Coherna workspace tools and skills for project teams."
+  }
+}

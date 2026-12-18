@@ -1,0 +1,101 @@
+"""Build both marketplace archives from reviewed files only (Python 3.10+)."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import sys
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / 'plugins/coherna'
+ORIGIN = 'https://coherna.gianlucamazza.it'
+OUT = ROOT / 'dist'
+
+
+def encode(obj):
+    return (json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode()
+
+
+def archive(name, files):
+    path = OUT / name
+    with zipfile.ZipFile(path, 'w') as z:
+        for key, data in sorted(files.items()):
+            item = zipfile.ZipInfo(key)
+            item.external_attr = 0o100644 << 16
+            item.create_system = 3
+            z.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(path) as z:
+        if z.testzip() or {f: z.read(f) for f in z.namelist()} != files:
+            raise ValueError('Archive verification failed')
+    return hashlib.sha256(path.read_bytes()).hexdigest() + '  ' + name + '\n'
+
+
+def source(name):
+    path = PLUGIN / name
+    if path.resolve() != path or not path.is_file():
+        raise ValueError(name)
+    return path.read_bytes()
+
+
+def build(icon_path):
+    icon = icon_path.read_bytes()
+    if (icon[:8] != b'\x89PNG\r\n\x1a\n' or len(icon) >= 2_000_000
+            or struct.unpack('>II', icon[16:24]) != (512, 512)):
+        raise ValueError('Use the approved 512 by 512 PNG icon under 2 MB.')
+    manifest = json.loads(source('.claude-plugin/plugin.json'))
+    server = json.loads(source('.mcp.json'))
+    if server != {'coherna': {'type': 'http', 'url': ORIGIN + '/mcp'}}:
+        raise ValueError('Unexpected public MCP configuration')
+    version = manifest['version']
+    if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+        raise ValueError('Use a numeric release version')
+    skills = json.loads(source('skills/catalog.json'))
+    if sorted(skills) != ['coherna-daily', 'coherna-decisions', 'coherna-handover', 'coherna-messages']:
+        raise ValueError('Review the skill inventory before changing the distribution')
+    shared = {'LICENSE': source('LICENSE')}
+    for name in skills:
+        path = f'skills/{name}/SKILL.md'
+        data = source(path)
+        if not data.decode().startswith(f'---\nname: {name}\ndescription: '):
+            raise ValueError(path)
+        shared[path] = data
+    claude = {
+        **shared, 'README.md': source('README.md'),
+        '.claude-plugin/plugin.json': encode(manifest),
+        '.claude-plugin/icon.png': icon, '.mcp.json': encode(server),
+    }
+    listing = json.loads((ROOT / 'scripts/openai.json').read_text())
+    interface = listing['interface']
+    if len(interface['shortDescription']) > 30 or len(interface['longDescription']) > 4000:
+        raise ValueError('Listing exceeds the submission limit')
+    cases = listing['review']['test_cases']
+    if (len(cases['positive']), len(cases['negative'])) != (5, 3):
+        raise ValueError('Expected five positive and three negative review cases')
+    interface.update({
+        'developerName': manifest['author']['name'], 'websiteURL': ORIGIN,
+        'privacyPolicyURL': manifest.pop('privacyPolicyUrl'),
+        'termsOfServiceURL': ORIGIN + '/en/legal/terms', 'supportURL': ORIGIN + '/en/help/mcp',
+        'logo': './assets/icon.png', 'composerIcon': './assets/icon.png',
+    })
+    auth = {
+        'type': 'oauth', 'authorizationUrl': ORIGIN + '/oauth/authorize',
+        'tokenUrl': ORIGIN + '/oauth/token', 'client': {'mode': 'cimd'},
+    }
+    remote = {'url': server['coherna']['url'], 'extensions': {'com.openai': {'auth': auth}}}
+    codex = {
+        **shared, 'assets/icon.png': icon,
+        '.codex-plugin/plugin.json': encode({
+            **manifest, 'skills': './skills/', 'mcpServers': './.mcp.json', **listing,
+        }),
+        '.mcp.json': encode({'mcpServers': {'coherna': remote}}),
+    }
+    OUT.mkdir(exist_ok=True)
+    sums = ''.join(archive(f'coherna-{target}-{version}.zip', files)
+                   for target, files in [('claude', claude), ('openai', codex)])
+    (OUT / 'SHA256SUMS').write_text(sums)
+    print(sums, end='')
+
+
+if __name__ == '__main__':
+    build(Path(sys.argv[1]))
