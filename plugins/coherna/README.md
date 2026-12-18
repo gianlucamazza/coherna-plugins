@@ -22,3 +22,5 @@ The four skills only read records. Separate tools may let you propose changes fo
 The assistant can receive accessible workspace content, including project discussions. Direct messages and attachment contents are excluded from discussion search. Review the selected identity and avoid sharing private records beyond their intended audience. To end access, revoke the connection in Coherna and disconnect it in your assistant.
 
 [Setup and troubleshooting](https://coherna.gianlucamazza.it/en/help/mcp) · [Privacy](https://coherna.gianlucamazza.it/en/legal/privacy) · [Terms](https://coherna.gianlucamazza.it/en/legal/terms)
+
+The skills and plugin configuration are available under the MIT license. The Coherna icon is excluded, with all rights reserved.

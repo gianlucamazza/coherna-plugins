@@ -19,6 +19,6 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 ## Maintainers
 
-Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py /path/to/authorized-icon.png`. The icon must be a square PNG. Generated archives and checksums are in `dist/`.
+Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
 
-The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. The brand icon is supplied separately at build time.
+The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. The included icon is copyright Gianluca Mazza, all rights reserved.

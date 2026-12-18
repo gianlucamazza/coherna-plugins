@@ -16,3 +16,11 @@ LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE A
 EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
 IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
 USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Scope of this license
+
+The Coherna logo (.claude-plugin/icon.png in the Claude plugin and
+assets/icon.png in the OpenAI archive) is excluded from the MIT license.
+Copyright (c) 2026 Gianluca Mazza. All rights reserved.
+No trademark rights are granted. The service, backend and workspace data
+are not part of this software.

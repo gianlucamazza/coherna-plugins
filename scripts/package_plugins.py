@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import re
 import struct
-import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +37,8 @@ def source(name):
     return path.read_bytes()
 
 
-def build(icon_path):
-    icon = icon_path.read_bytes()
+def build():
+    icon = source('.claude-plugin/icon.png')
     if (icon[:8] != b'\x89PNG\r\n\x1a\n' or len(icon) >= 2_000_000
             or struct.unpack('>II', icon[16:24]) != (512, 512)):
         raise ValueError('Use the approved 512 by 512 PNG icon under 2 MB.')
@@ -74,7 +73,7 @@ def build(icon_path):
         raise ValueError('Expected five positive and three negative review cases')
     interface.update({
         'developerName': manifest['author']['name'], 'websiteURL': ORIGIN,
-        'privacyPolicyURL': manifest.pop('privacyPolicyUrl'),
+        'privacyPolicyURL': ORIGIN + '/en/legal/privacy',
         'termsOfServiceURL': ORIGIN + '/en/legal/terms', 'supportURL': ORIGIN + '/en/help/mcp',
         'logo': './assets/icon.png', 'composerIcon': './assets/icon.png',
     })
@@ -98,4 +97,4 @@ def build(icon_path):
 
 
 if __name__ == '__main__':
-    build(Path(sys.argv[1]))
+    build()
