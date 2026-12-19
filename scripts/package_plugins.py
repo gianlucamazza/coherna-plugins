@@ -69,6 +69,9 @@ def build():
         if not data.decode().startswith(f'---\nname: {name}\ndescription: '):
             raise ValueError(path)
         shared[path] = data
+    # Claude's directory fields: the OpenAI listing has its own in the interface.
+    claude_only = {'displayName', 'privacyPolicyUrl', 'termsOfServiceUrl', 'documentationUrl', 'supportUrl'}
+    base = {key: value for key, value in manifest.items() if key not in claude_only}
     claude = {
         **shared, 'README.md': source('README.md'),
         '.claude-plugin/plugin.json': encode(manifest),
@@ -100,7 +103,7 @@ def build():
         **shared, 'LICENSE': (ROOT / 'LICENSE').read_bytes(),
         'assets/icon.png': icon, 'assets/icon-dark.png': dark,
         '.codex-plugin/plugin.json': encode({
-            **manifest, 'skills': './skills/', 'mcpServers': './.mcp.json',
+            **base, 'skills': './skills/', 'mcpServers': './.mcp.json',
             'version': openai_version, 'interface': interface,
             'extensions': {'com.openai': {
                 'review': listing['review'], 'publication': listing['publication'],

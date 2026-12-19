@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The version gate compares with the published tags.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check the plugin version against the tags
+        run: python3 scripts/check_release.py
+      - name: Build both archives
+        run: python3 scripts/package_plugins.py
+      - name: Check the archive checksums
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+      - name: Validate the Claude plugin and marketplace
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.350
+          claude plugin validate ./plugins/coherna --strict
+          claude plugin validate . --strict
