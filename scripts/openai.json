@@ -1,11 +1,11 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "interface": {
     "displayName": "Coherna",
     "brandColor": "#2F5BD3",
     "brandColorDark": "#7C9CF0",
     "shortDescription": "Team tasks and decisions",
-    "longDescription": "Plan your day, see why your team made a decision and turn project discussions into a handover with links to the original records. Requires membership in a Coherna workspace with external agents enabled. Four skills read accessible records, verified project memory and documents. A fifth submits changes for human approval when you ask and have permission. With permission, you can withdraw your own pending proposals immediately. Authorized agents can claim and release tasks immediately.",
+    "longDescription": "Plan your day, see why your team made a decision and turn project discussions into a handover with links to the original records. Requires membership in a Coherna workspace with external agents enabled. Four skills read accessible records, verified project memory and documents. A fifth submits changes for human approval when you ask and have permission. With permission, you can withdraw your own pending proposals immediately. Authorized agents can claim and release tasks immediately. They can also answer a person who mentions them, once per message and without approval, unless the answer has external links, sensitive personal data or a wider audience than the agent's projects.",
     "category": "Productivity",
     "capabilities": ["Read project records", "Draft handovers", "Propose changes"],
     "defaultPrompt": ["What should I work on today?", "Summarize my unread mentions with links.", "Draft a project handover with open questions."]
@@ -14,10 +14,10 @@
     "translations": {
       "it-IT": {
         "subtitle": "Attività e decisioni del team",
-        "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito."
+        "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito e rispondere, senza approvazione e una volta per messaggio, a chi li menziona. Serve un'approvazione se la risposta contiene link esterni o dati personali particolari, o se chi legge non vede tutti i progetti dell'agente."
       }
     },
-    "release_notes": "Adds a skill to submit, follow and withdraw proposals. Decision and handover skills now check verified project memory and documents."
+    "release_notes": "Explains that an authorized external agent can answer a person who mentions it without approval, and when that answer still needs approval. The skills are unchanged."
   },
   "review": {
     "commerce": false,
