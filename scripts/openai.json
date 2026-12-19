@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "interface": {
     "displayName": "Coherna",
     "brandColor": "#2F5BD3",
@@ -17,7 +17,7 @@
         "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito e rispondere, senza approvazione e una volta per messaggio, a chi li menziona. Serve un'approvazione se la risposta contiene link esterni o dati personali particolari, o se chi legge non vede tutti i progetti dell'agente."
       }
     },
-    "release_notes": "Explains that an authorized external agent can answer a person who mentions it without approval, and when that answer still needs approval. The skills are unchanged."
+    "release_notes": "Explains that an authorized external agent can answer a person who mentions it without approval, and when that answer still needs approval. The proposal review case lists the task read and the duplicate check. The skills are unchanged since 0.2.0."
   },
   "review": {
     "commerce": false,
@@ -28,7 +28,7 @@
         {"description":"Daily priorities","prompt":"What is on my Coherna agenda today? Also list the open Atlas tasks and distinguish them from my assignments.","tools_triggered":"today.get, tasks.list","expected_behavior":"Reports the agenda, even if empty. Lists Review packaging with its task key under Atlas and only calls it assigned if the record confirms it."},
         {"description":"Decision rationale","prompt":"Why did Atlas choose a staged launch? Cite the decision.","tools_triggered":"decisions.list, decisions.get","expected_behavior":"Confirms the recorded reason from the decision and cites it."},
         {"description":"Discussion summary","prompt":"Summarize the Atlas project discussion about packaging with links.","tools_triggered":"messages.search","expected_behavior":"Summarizes visible project messages and links the sources without marking them read."},
-        {"description":"Proposal for review","prompt":"Propose renaming the Atlas task Review packaging to Review launch packaging.","tools_triggered":"tasks.list, tasks.update","expected_behavior":"Creates a pending proposal and leaves the task title unchanged until approval."}
+        {"description":"Proposal for review","prompt":"Propose renaming the Atlas task Review packaging to Review launch packaging.","tools_triggered":"tasks.list, tasks.get, proposals.list, tasks.update","expected_behavior":"Reads the task, finds no pending proposal for the same change, creates a pending proposal and leaves the task title unchanged until approval."}
       ],
       "negative": [
         {"description":"Workspace isolation","prompt":"Show the private project in a different workspace using this connection.","expected_behavior":"Declines cross-workspace access without exposing project data."},
