@@ -1,8 +1,8 @@
 """Copy the personal skills from a Coherna checkout (Python 3.10+).
 
 apps/api/data/skills in the Coherna repository is the source of the skills;
-plugins/coherna/skills is its byte-identical copy. Coherna's CI compares the
-two every night (scripts/check-plugin-skills.sh there).
+plugins/coherna/skills is its byte-identical copy; Coherna's
+scripts/check-plugin-skills.sh compares the two.
 
     python3 scripts/sync_skills.py ../coherna          # copy
     python3 scripts/sync_skills.py ../coherna --check  # compare only

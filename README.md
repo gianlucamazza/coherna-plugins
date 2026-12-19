@@ -28,6 +28,6 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 ## Maintainers
 
-The skills are a copy of `apps/api/data/skills` in the Coherna repository: update them with `python3 scripts/sync_skills.py <coherna checkout>` (`--check` compares only), then bump both versions. Coherna's CI compares the two every night. Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
+The skills are a copy of `apps/api/data/skills` in the Coherna repository: update them with `python3 scripts/sync_skills.py <coherna checkout>` (`--check` compares only), then bump both versions. Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
 
 The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. Both icon variants and the Atlas video are copyright Gianluca Mazza, all rights reserved.
