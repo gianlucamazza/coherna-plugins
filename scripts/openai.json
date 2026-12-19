@@ -5,7 +5,7 @@
     "brandColor": "#2F5BD3",
     "brandColorDark": "#7C9CF0",
     "shortDescription": "Team tasks and decisions",
-    "longDescription": "Plan your day, see why your team made a decision and turn project discussions into a handover with links to the original records. Requires membership in a Coherna workspace with external agents enabled. Four skills read accessible records. With permission, a fifth submits the changes you ask for as proposals for human approval. With permission, you can withdraw your own pending proposals immediately. Authorized agents can claim and release tasks immediately.",
+    "longDescription": "Plan your day, see why your team made a decision and turn project discussions into a handover with links to the original records. Requires membership in a Coherna workspace with external agents enabled. Four skills read accessible records. With permission, a fifth submits the changes you ask for as proposals for human approval, and you can withdraw your own pending proposals immediately. Authorized agents can claim and release tasks immediately.",
     "category": "Productivity",
     "capabilities": ["Read project records", "Draft handovers", "Propose changes"],
     "defaultPrompt": ["What should I work on today?", "Summarize my unread mentions with links.", "Draft a project handover with open questions."]
