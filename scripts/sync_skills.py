@@ -1,5 +1,8 @@
 """Copy the reviewed skills from a Coherna checkout, or check they match (Python 3.10+).
 
+The skills are read from a Git ref (origin/main by default), never from the
+working tree, so local edits or an old branch cannot reach the plugins.
+
 python3 scripts/sync_skills.py ../coherna           copy
 python3 scripts/sync_skills.py ../coherna --check   compare only, exit 1 on drift
 """
@@ -8,24 +11,30 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 
+SOURCE = 'apps/api/data/skills'
 TARGET = Path(__file__).resolve().parents[1] / 'plugins/coherna/skills'
 
 
-def read_source(checkout):
-    root = checkout.resolve() / 'apps/api/data/skills'
-    names = json.loads((root / 'catalog.json').read_text())
+def git(checkout, *args):
+    return subprocess.run(['git', '-C', str(checkout), *args], check=True, stdout=subprocess.PIPE).stdout
+
+
+def read_source(checkout, ref):
+    commit = git(checkout, 'rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
+    names = json.loads(git(checkout, 'show', f'{commit}:{SOURCE}/catalog.json'))
     if not names or any(not re.fullmatch(r'coherna-[a-z-]+', name) for name in names):
         raise ValueError('Unexpected skill catalog')
     files = {}
     # Only the catalog and the skills it lists, never nearby files or links.
     for key in ['catalog.json', *(f'{name}/SKILL.md' for name in names)]:
-        path = root / key
-        if path.resolve() != path or not path.is_file():
-            raise ValueError(f'Not a regular file: {path}')
-        files[key] = path.read_bytes()
-    return files
+        entry = git(checkout, 'ls-tree', '--full-tree', commit, f'{SOURCE}/{key}').decode()
+        if not entry.startswith('100644 blob '):
+            raise ValueError(f'Not a regular file: {key}')
+        files[key] = git(checkout, 'show', f'{commit}:{SOURCE}/{key}')
+    return commit, files
 
 
 def drift(files):
@@ -37,9 +46,11 @@ def drift(files):
 def main():
     parser = argparse.ArgumentParser(description='Sync the skills from a Coherna checkout.')
     parser.add_argument('checkout', type=Path)
+    parser.add_argument('--ref', default='origin/main')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    files = read_source(args.checkout)
+    commit, files = read_source(args.checkout, args.ref)
+    print(f'source: {args.ref} {commit[:12]}')
     changed = drift(files)
     for key in changed:
         print(('differs: ' if args.check else 'updated: ') + key)

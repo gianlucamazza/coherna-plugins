@@ -28,7 +28,7 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 ## Maintainers
 
-This repository is the only builder of the plugin archives. The skills are written in the Coherna repository and copied here. Run `python3 scripts/sync_skills.py ../coherna` to update them, or add `--check` to compare without writing. Raise both plugin versions when the skills change. The Coherna repository also compares them every night.
+This repository is the only builder of the plugin archives. The skills are written in the Coherna repository and copied here. Fetch that repository, then run `python3 scripts/sync_skills.py ../coherna` to copy them from its `origin/main`. Add `--check` to compare without writing. Raise both plugin versions when the skills change. The Coherna repository also compares them every night.
 
 Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
 
