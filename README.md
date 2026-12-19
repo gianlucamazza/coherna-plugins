@@ -28,10 +28,16 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 ## Maintainers
 
-This repository is the only builder of the plugin archives. The skills are written in the Coherna repository and copied here. Fetch that repository, then run `python3 scripts/sync_skills.py ../coherna` to copy them from its `origin/main`. Add `--check` to compare without writing. Raise both plugin versions when the skills change. The Coherna repository also compares them every night.
+This repository is the only builder of the plugin archives. The skills are written in the Coherna repository and copied here. Fetch that repository, then run `python3 scripts/sync_skills.py ../coherna` to copy them from its `origin/main`. Add `--check` to compare without writing. Raise the plugin version when the skills change. The Coherna repository also compares them every night.
 
 Run `python3 scripts/eval_skills.py` after changing a skill. It tests activation, citations, proposals and an injected instruction against [synthetic answers](evals/README.md).
 
-Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
+Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`. CI runs the same checks on every pull request.
+
+### Releases
+
+One version covers both packages: `version` in `plugins/coherna/.claude-plugin/plugin.json` and in `scripts/openai.json` must match. Claude Code users receive a change only when that version changes, so CI refuses a change to a distributed file once its version has a tag. `python3 scripts/check_release.py` runs the same check locally.
+
+To release, raise the version in both files and update `publication.release_notes` in the same pull request. Merging it to `main` makes it available to Claude Code users at once. The release workflow then tags that commit `v<version>`, publishes both archives with `SHA256SUMS` and attests their build provenance. Check an archive with `gh attestation verify <archive> --repo gianlucamazza/coherna-plugins`. A merge that keeps the version publishes nothing. Uploading to the OpenAI and Anthropic directories stays manual.
 
 The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. Both icon variants and the Atlas video are copyright Gianluca Mazza, all rights reserved.
