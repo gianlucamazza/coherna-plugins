@@ -5,7 +5,7 @@
 
 # Coherna
 
-Plan your day, trace a decision, catch up on discussions and prepare a handover with [four workspace skills](plugins/coherna/README.md). Each skill reads the records you can access. With **Read and propose**, you can also use Coherna tools to submit changes for human approval.
+Plan your day, trace a decision, catch up on discussions and prepare a handover with [four read-only skills](plugins/coherna/README.md). With **Read and propose**, a fifth skill submits changes for human approval.
 
 [Plugin previews](https://github.com/gianlucamazza/coherna-plugins/releases) · [Connect your workspace](https://coherna.gianlucamazza.it/en/help/mcp)
 

@@ -4,9 +4,14 @@ Connect your Coherna workspace to plan the day, look up a decision, read a discu
 
 ## Connect
 
-In Claude Code run `/plugin install coherna --marketplace gianlucamazza/coherna-plugins`.
+Run these commands in Claude Code, then sign in to Coherna from `/mcp`.
 
-You need a Coherna account and membership in a workspace with external agents enabled. Connect the Coherna server through OAuth and select the intended workspace. Choose your personal identity for the four skills. Confirm the permissions on the consent page. Never paste passwords or tokens into chat.
+```text
+/plugin marketplace add gianlucamazza/coherna-plugins
+/plugin install coherna@coherna-plugins
+```
+
+You need a Coherna account and membership in a workspace with external agents enabled. Connect the Coherna server through OAuth and select the intended workspace. Choose your personal identity for the skills. Confirm the permissions on the consent page. Never paste passwords or tokens into chat.
 
 ## Try a request
 
@@ -14,8 +19,9 @@ You need a Coherna account and membership in a workspace with external agents en
 - Why did we choose this supplier? Link the decision and alternatives.
 - Summarize my unread mentions and cite the messages.
 - Draft a handover for the project, including open questions and deadlines.
+- Propose moving this task's due date to Friday.
 
-The four skills only read records. Separate tools may let you propose changes for a person to approve in Coherna. A pending proposal leaves the underlying task unchanged. With an authorized external agent, reserving or releasing work changes availability immediately. Withdrawing a pending proposal also takes effect immediately.
+Four skills only read records, including verified project memory and documents. The proposals skill needs **Read and propose** and submits a change only when you ask. A person approves it in Coherna. A pending proposal leaves the underlying task unchanged. With an authorized external agent, reserving or releasing work changes availability immediately. Withdrawing a pending proposal also takes effect immediately.
 
 ## Data and access
 
