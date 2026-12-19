@@ -69,8 +69,9 @@ def build():
         if not data.decode().startswith(f'---\nname: {name}\ndescription: '):
             raise ValueError(path)
         shared[path] = data
-    # The OpenAI listing has its own privacyPolicyURL in the interface.
-    base = {key: value for key, value in manifest.items() if key != 'privacyPolicyUrl'}
+    # Claude's directory fields: the OpenAI listing has its own in the interface.
+    claude_only = {'displayName', 'privacyPolicyUrl', 'termsOfServiceUrl', 'documentationUrl', 'supportUrl'}
+    base = {key: value for key, value in manifest.items() if key not in claude_only}
     claude = {
         **shared, 'README.md': source('README.md'),
         '.claude-plugin/plugin.json': encode(manifest),
