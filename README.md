@@ -5,7 +5,7 @@
 
 # Coherna
 
-Plan your day, trace a decision, catch up on discussions and prepare a handover with [four workspace skills](plugins/coherna/README.md). Each skill reads the records you can access. With **Read and propose**, you can also use Coherna tools to submit changes for human approval.
+Plan your day, trace a decision, catch up on discussions and prepare a handover with [five workspace skills](plugins/coherna/README.md). Four skills read the records you can access. With **Read and propose**, the fifth submits the changes you ask for as proposals for human approval.
 
 [Plugin previews](https://github.com/gianlucamazza/coherna-plugins/releases) · [Connect your workspace](https://coherna.gianlucamazza.it/en/help/mcp)
 
@@ -28,6 +28,6 @@ The build script generates a separate OpenAI plugin archive with the same skills
 
 ## Maintainers
 
-Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
+The skills are a copy of `apps/api/data/skills` in the Coherna repository: to update them, run `git -C <coherna checkout> fetch origin` and `python3 scripts/sync_skills.py <coherna checkout>`, which reads Coherna's `origin/main` (`--check` compares only), then bump both versions. Coherna's CI compares the two every night. Run `claude plugin validate ./plugins/coherna --strict` and `claude plugin validate . --strict`. Build both archives with `python3 scripts/package_plugins.py`. Generated archives and checksums are in `dist/`.
 
 The MIT license covers the plugin files and skill text. It does not grant rights to the Coherna name, logo, hosted service, backend or user data. Both icon variants and the Atlas video are copyright Gianluca Mazza, all rights reserved.
