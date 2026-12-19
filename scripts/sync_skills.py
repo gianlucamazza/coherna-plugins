@@ -38,9 +38,10 @@ def read_source(checkout, ref):
 
 
 def drift(files):
-    current = {p.relative_to(TARGET).as_posix(): p.read_bytes()
-               for p in TARGET.rglob('*') if p.is_file()}
-    return sorted(key for key in files.keys() | current.keys() if files.get(key) != current.get(key))
+    # A link counts as drift even if its content matches: packaging refuses it.
+    current = {p.relative_to(TARGET).as_posix(): None if p.is_symlink() else p.read_bytes()
+               for p in TARGET.rglob('*') if p.is_symlink() or p.is_file()}
+    return sorted(key for key in files.keys() | current.keys() if key not in files or files[key] != current.get(key))
 
 
 def main():
@@ -57,7 +58,8 @@ def main():
     if args.check:
         sys.exit(1 if changed else 0)
     if changed:
-        shutil.rmtree(TARGET)
+        if TARGET.exists():
+            shutil.rmtree(TARGET)
         for key, data in files.items():
             (TARGET / key).parent.mkdir(parents=True, exist_ok=True)
             (TARGET / key).write_bytes(data)
