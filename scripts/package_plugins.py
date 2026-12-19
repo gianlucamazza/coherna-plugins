@@ -59,7 +59,8 @@ def build():
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         raise ValueError('Use a numeric release version')
     skills = json.loads(source('skills/catalog.json'))
-    if sorted(skills) != ['coherna-daily', 'coherna-decisions', 'coherna-handover', 'coherna-messages']:
+    if sorted(skills) != ['coherna-daily', 'coherna-decisions', 'coherna-handover', 'coherna-messages',
+                          'coherna-proposals']:
         raise ValueError('Review the skill inventory before changing the distribution')
     shared = {'LICENSE': source('LICENSE')}
     for name in skills:
