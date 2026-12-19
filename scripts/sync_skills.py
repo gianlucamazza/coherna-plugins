@@ -1,23 +1,31 @@
-"""Copy the personal skills from a Coherna checkout (Python 3.10+).
+"""Copy the personal skills from Coherna's main branch (Python 3.10+).
 
 apps/api/data/skills in the Coherna repository is the source of the skills;
-plugins/coherna/skills is its byte-identical copy; Coherna's
-scripts/check-plugin-skills.sh compares the two.
+plugins/coherna/skills is its byte-identical copy. Coherna's CI compares the
+two every night (job plugin-skills).
 
+The script reads the files at a git ref of a Coherna checkout, origin/main by
+default, never the working tree: a local branch cannot leak into a release.
+
+    git -C ../coherna fetch origin
     python3 scripts/sync_skills.py ../coherna          # copy
     python3 scripts/sync_skills.py ../coherna --check  # compare only
 
-After a copy, review the diff, bump the plugin versions and release.
+After a copy, review the diff, bump both plugin versions and release.
 """
 import argparse
-import filecmp
 import json
 from pathlib import Path
-import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 COPY = ROOT / 'plugins/coherna/skills'
+SOURCE = 'apps/api/data/skills'
+
+
+def git(repo, *args):
+    return subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True).stdout
 
 
 def files(base):
@@ -27,26 +35,29 @@ def files(base):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('coherna', type=Path, help='path to a Coherna checkout')
+    parser.add_argument('--ref', default='origin/main', help='git ref to read (default origin/main)')
     parser.add_argument('--check', action='store_true', help='compare without copying')
     args = parser.parse_args()
-    source = args.coherna.resolve() / 'apps/api/data/skills'
-    names = json.loads((source / 'catalog.json').read_text())
-    expected = ['catalog.json'] + [f'{n}/SKILL.md' for n in names]
-    if files(source) != sorted(expected):
-        sys.exit(f'Unexpected files in {source}: review the catalog first')
-    differ = [f for f in expected if not (COPY / f).is_file()
-              or not filecmp.cmp(source / f, COPY / f, shallow=False)]
+    listed = git(args.coherna, 'ls-tree', '-r', '--name-only', args.ref, '--', SOURCE).decode()
+    present = sorted(line[len(SOURCE) + 1:] for line in listed.splitlines())
+    read = lambda f: git(args.coherna, 'show', f'{args.ref}:{SOURCE}/{f}')
+    names = json.loads(read('catalog.json'))
+    expected = sorted(['catalog.json'] + [f'{n}/SKILL.md' for n in names])
+    if present != expected:
+        sys.exit(f'Unexpected files in {SOURCE} at {args.ref}: review the catalog first')
+    source = {f: read(f) for f in expected}
+    differ = [f for f in expected if not (COPY / f).is_file() or (COPY / f).read_bytes() != source[f]]
     extra = [f for f in files(COPY) if f not in expected]
     if args.check:
         if differ or extra:
             sys.exit('Skills differ: ' + ', '.join(differ + extra))
-        print('Skills match the Coherna checkout')
+        print(f'Skills match Coherna {args.ref}')
         return
     for f in extra:
         (COPY / f).unlink()
     for f in differ:
         (COPY / f).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source / f, COPY / f)
+        (COPY / f).write_bytes(source[f])
     for d in sorted((p for p in COPY.rglob('*') if p.is_dir()), reverse=True):
         if not any(d.iterdir()):
             d.rmdir()
