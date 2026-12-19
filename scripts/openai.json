@@ -12,7 +12,7 @@
   },
   "publication": {
     "translations": {
-      "it": {
+      "it-IT": {
         "subtitle": "Attività e decisioni del team",
         "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito."
       }
@@ -20,6 +20,7 @@
     "release_notes": "Adds a skill to submit, follow and withdraw proposals. Decision and handover skills now check verified project memory and documents."
   },
   "review": {
+    "commerce": false,
     "demo_recording_url": "https://github.com/gianlucamazza/coherna-plugins/releases/download/v0.1.4/coherna-atlas.mp4",
     "test_cases": {
       "positive": [
