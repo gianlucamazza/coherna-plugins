@@ -7,7 +7,7 @@
     {
       "name": "coherna",
       "source": "./plugins/coherna",
-      "description": "Review your day, decisions, discussions and handovers in Coherna."
+      "description": "Review your day, decisions, discussions and handovers in Coherna, and propose changes for approval."
     }
   ],
   "metadata": {

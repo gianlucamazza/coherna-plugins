@@ -1,69 +1,87 @@
-"""Copy the reviewed skills from a Coherna checkout, or check they match (Python 3.10+).
+"""Copy the personal skills from Coherna's main branch (Python 3.10+).
 
-The skills are read from a Git ref (origin/main by default), never from the
-working tree, so local edits or an old branch cannot reach the plugins.
+apps/api/data/skills in the Coherna repository is the source of the skills;
+plugins/coherna/skills is its byte-identical copy. Coherna's CI compares the
+two every night (job plugin-skills).
 
-python3 scripts/sync_skills.py ../coherna           copy
-python3 scripts/sync_skills.py ../coherna --check   compare only, exit 1 on drift
+The script reads the files at a git ref of a Coherna checkout, origin/main by
+default, never the working tree: a local branch cannot leak into a release.
+
+    git -C ../coherna fetch origin
+    python3 scripts/sync_skills.py ../coherna          # copy
+    python3 scripts/sync_skills.py ../coherna --check  # compare only
+
+After a copy, review the diff, bump both plugin versions and release.
 """
 import argparse
 import json
+import os
 from pathlib import Path
-import re
-import shutil
 import subprocess
 import sys
 
+ROOT = Path(__file__).resolve().parents[1]
+COPY = ROOT / 'plugins/coherna/skills'
 SOURCE = 'apps/api/data/skills'
-TARGET = Path(__file__).resolve().parents[1] / 'plugins/coherna/skills'
 
 
-def git(checkout, *args):
-    return subprocess.run(['git', '-C', str(checkout), *args], check=True, stdout=subprocess.PIPE).stdout
+def git(repo, *args):
+    done = subprocess.run(['git', '-C', str(repo), *args], capture_output=True)
+    if done.returncode:
+        sys.exit(f'git {args[0]} failed in {repo}: ' + done.stderr.decode().strip())
+    return done.stdout
 
 
-def read_source(checkout, ref):
-    commit = git(checkout, 'rev-parse', '--verify', '--end-of-options', ref + '^{commit}').decode().strip()
-    names = json.loads(git(checkout, 'show', f'{commit}:{SOURCE}/catalog.json'))
-    if not names or any(not re.fullmatch(r'coherna-[a-z-]+', name) for name in names):
-        raise ValueError('Unexpected skill catalog')
-    files = {}
-    # Only the catalog and the skills it lists, never nearby files or links.
-    for key in ['catalog.json', *(f'{name}/SKILL.md' for name in names)]:
-        entry = git(checkout, 'ls-tree', '--full-tree', commit, f'{SOURCE}/{key}').decode()
-        if not entry.startswith('100644 blob '):
-            raise ValueError(f'Not a regular file: {key}')
-        files[key] = git(checkout, 'show', f'{commit}:{SOURCE}/{key}')
-    return commit, files
+def refuse_links():
+    # A link in the copy could make a write land outside the repository.
+    for p in [COPY, *COPY.parents]:
+        if p.is_symlink():
+            sys.exit(f'{p} is a symbolic link: replace it with a regular directory')
+        if p == ROOT:
+            break
+    for top, dirs, names in os.walk(COPY):
+        for n in dirs + names:
+            if os.path.islink(os.path.join(top, n)):
+                sys.exit(f'{os.path.join(top, n)} is a symbolic link: remove it first')
 
 
-def drift(files):
-    # A link counts as drift even if its content matches: packaging refuses it.
-    current = {p.relative_to(TARGET).as_posix(): None if p.is_symlink() else p.read_bytes()
-               for p in TARGET.rglob('*') if p.is_symlink() or p.is_file()}
-    return sorted(key for key in files.keys() | current.keys() if key not in files or files[key] != current.get(key))
+def files(base):
+    return sorted(p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_file())
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Sync the skills from a Coherna checkout.')
-    parser.add_argument('checkout', type=Path)
-    parser.add_argument('--ref', default='origin/main')
-    parser.add_argument('--check', action='store_true')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('coherna', type=Path, help='path to a Coherna checkout')
+    parser.add_argument('--ref', default='origin/main', help='git ref to read (default origin/main)')
+    parser.add_argument('--check', action='store_true', help='compare without copying')
     args = parser.parse_args()
-    commit, files = read_source(args.checkout, args.ref)
-    print(f'source: {args.ref} {commit[:12]}')
-    changed = drift(files)
-    for key in changed:
-        print(('differs: ' if args.check else 'updated: ') + key)
+    refuse_links()
+    # One commit for every read: a fetch while the script runs cannot mix two.
+    commit = git(args.coherna, 'rev-parse', '--verify', f'{args.ref}^{{commit}}').decode().strip()
+    listed = git(args.coherna, 'ls-tree', '-r', '--name-only', commit, '--', SOURCE).decode()
+    present = sorted(line[len(SOURCE) + 1:] for line in listed.splitlines())
+    read = lambda f: git(args.coherna, 'show', f'{commit}:{SOURCE}/{f}')
+    names = json.loads(read('catalog.json'))
+    expected = sorted(['catalog.json'] + [f'{n}/SKILL.md' for n in names])
+    if present != expected:
+        sys.exit(f'Unexpected files in {SOURCE} at {args.ref}: review the catalog first')
+    source = {f: read(f) for f in expected}
+    differ = [f for f in expected if not (COPY / f).is_file() or (COPY / f).read_bytes() != source[f]]
+    extra = [f for f in files(COPY) if f not in expected]
     if args.check:
-        sys.exit(1 if changed else 0)
-    if changed:
-        if TARGET.exists():
-            shutil.rmtree(TARGET)
-        for key, data in files.items():
-            (TARGET / key).parent.mkdir(parents=True, exist_ok=True)
-            (TARGET / key).write_bytes(data)
-        print('Review the diff and raise both plugin versions before a release.')
+        if differ or extra:
+            sys.exit('Skills differ: ' + ', '.join(differ + extra))
+        print(f'Skills match Coherna {args.ref} ({commit[:12]})')
+        return
+    for f in extra:
+        (COPY / f).unlink()
+    for f in differ:
+        (COPY / f).parent.mkdir(parents=True, exist_ok=True)
+        (COPY / f).write_bytes(source[f])
+    for d in sorted((p for p in COPY.rglob('*') if p.is_dir()), reverse=True):
+        if not any(d.iterdir()):
+            d.rmdir()
+    print(f'From Coherna {args.ref} ({commit[:12]}). Copied: ' + (', '.join(differ + extra) if differ or extra else 'nothing, already in sync'))
 
 
 if __name__ == '__main__':

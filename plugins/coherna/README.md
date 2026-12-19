@@ -1,6 +1,6 @@
 # Coherna
 
-Connect your Coherna workspace to plan the day, look up a decision, read a discussion or draft a handover with links to the original records.
+Connect your Coherna workspace to plan the day, look up a decision, read a discussion or draft a handover with links to the original records, and propose changes for a person to approve.
 
 ## Connect
 
