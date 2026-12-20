@@ -1,7 +1,7 @@
 {
   "name": "coherna",
   "displayName": "Coherna",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Plan your day, trace decisions, review discussions and draft handovers using your Coherna workspace. Propose changes for human approval when authorized.",
   "author": {
     "name": "Gianluca Mazza",

@@ -1,5 +1,5 @@
 {
-  "version": "0.2.2",
+  "version": "0.2.3",
   "interface": {
     "displayName": "Coherna",
     "brandColor": "#2F5BD3",
@@ -17,7 +17,7 @@
         "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito e rispondere, senza approvazione e una volta per messaggio, a chi li menziona. Serve un'approvazione se la risposta contiene link esterni o dati personali particolari, o se chi legge non vede tutti i progetti dell'agente."
       }
     },
-    "release_notes": "Explains that an authorized external agent can answer a person who mentions it without approval, and when that answer still needs approval. The proposal review case lists the task read and the duplicate check. The skills are unchanged since 0.2.0."
+    "release_notes": "The proposals skill can now propose creating a project, changing its name or goal, and archiving or reopening it. Before proposing to archive a project, it says that pending invitations will be revoked. A person still approves every proposal in Coherna. The other skills are unchanged."
   },
   "review": {
     "commerce": false,
