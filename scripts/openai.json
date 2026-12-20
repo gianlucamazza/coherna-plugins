@@ -17,7 +17,7 @@
         "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito e rispondere, senza approvazione e una volta per messaggio, a chi li menziona. Serve un'approvazione se la risposta contiene link esterni o dati personali particolari, o se chi legge non vede tutti i progetti dell'agente."
       }
     },
-    "release_notes": "The proposals skill can now propose creating a project, changing its name or goal, and archiving or reopening it. Before proposing to archive a project, it says that pending invitations will be revoked. A person still approves every proposal in Coherna. The other skills are unchanged."
+    "release_notes": "The proposals skill can now propose creating a project, changing its name or goal, and archiving or reopening it. Before proposing to archive a project, it says that pending invitations will be revoked. Changes that belong to the same piece of work can be proposed together, and a person decides them together or one by one. A person still approves every proposal in Coherna. The other skills are unchanged."
   },
   "review": {
     "commerce": false,
