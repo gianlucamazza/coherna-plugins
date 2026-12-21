@@ -29,4 +29,4 @@ The assistant can receive accessible workspace content, including project discus
 
 [Setup and troubleshooting](https://coherna.gianlucamazza.it/en/help/mcp) · [Privacy](https://coherna.gianlucamazza.it/en/legal/privacy) · [Terms](https://coherna.gianlucamazza.it/en/legal/terms)
 
-The skills and plugin configuration are available under the MIT license. The Coherna icon is excluded, with all rights reserved.
+The skills and plugin configuration are available under the MIT license, which does not cover the Coherna name and brand.
