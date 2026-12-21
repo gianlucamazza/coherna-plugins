@@ -23,6 +23,8 @@ jobs:
           node-version: 24
       - name: Check the plugin version against the tags
         run: python3 scripts/check_release.py
+      - name: Check the tools named against the Coherna MCP contract
+        run: python3 scripts/check_tools.py
       - name: Build both archives
         run: python3 scripts/package_plugins.py
       - name: Check the archive checksums
