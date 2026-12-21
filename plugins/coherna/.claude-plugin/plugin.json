@@ -2,7 +2,7 @@
   "name": "coherna",
   "displayName": "Coherna",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Plan your day, trace decisions, review discussions and draft handovers using your Coherna workspace. Propose changes for human approval when authorized.",
   "author": {
     "name": "Gianluca Mazza",
