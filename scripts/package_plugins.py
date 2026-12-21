@@ -70,7 +70,7 @@ def build():
             raise ValueError(path)
         shared[path] = data
     # Claude's directory fields: the OpenAI listing has its own in the interface.
-    claude_only = {'displayName', 'privacyPolicyUrl', 'termsOfServiceUrl', 'documentationUrl', 'supportUrl'}
+    claude_only = {'displayName', 'icon', 'privacyPolicyUrl', 'termsOfServiceUrl', 'documentationUrl', 'supportUrl'}
     base = {key: value for key, value in manifest.items() if key not in claude_only}
     claude = {
         **shared, 'README.md': source('README.md'),
