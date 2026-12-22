@@ -1,5 +1,5 @@
 {
-  "version": "0.2.7",
+  "version": "0.2.8",
   "interface": {
     "displayName": "Coherna",
     "brandColor": "#2F5BD3",
@@ -17,7 +17,7 @@
         "description": "Organizza la giornata, scopri perché il team ha preso una decisione e prepara un passaggio di consegne con link alle discussioni originali. Serve un workspace Coherna abilitato. Quattro skill leggono i dati accessibili, la memoria verificata e gli elaborati. Una quinta, con i permessi previsti, propone su tua richiesta modifiche da approvare in Coherna. Puoi ritirare subito le tue proposte in attesa se hai il permesso. Gli agenti autorizzati possono prendere in carico e rilasciare attività subito e rispondere, senza approvazione e una volta per messaggio, a chi li menziona. Serve un'approvazione se la risposta contiene link esterni o dati personali particolari, o se chi legge non vede tutti i progetti dell'agente."
       }
     },
-    "release_notes": "The license text no longer names the icon file, as the Claude directory requires. The skills and the MCP server are unchanged since 0.2.6."
+    "release_notes": "The proposals skill follows Coherna MCP contract 1.1: a new task can name its assignee with assigneeId, only for a person the user named. Nothing else changes since 0.2.7."
   },
   "review": {
     "commerce": false,
